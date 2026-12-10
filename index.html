@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amit Kumar Portfolio</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f5f5f5;
+    color:#333;
+    scroll-behavior:smooth;
+}
+
+header{
+    background:#0f172a;
+    color:white;
+    text-align:center;
+    padding:60px 20px;
+}
+
+header h1{
+    font-size:3rem;
+}
+
+header p{
+    margin-top:10px;
+    font-size:1.2rem;
+}
+
+nav{
+    background:#1e293b;
+    text-align:center;
+    padding:15px;
+    position:sticky;
+    top:0;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:0 15px;
+    font-weight:bold;
+}
+
+section{
+    padding:60px 10%;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:30px;
+    color:#0f172a;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0px 5px 15px rgba(0,0,0,0.1);
+    margin-bottom:20px;
+}
+
+.skills{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    justify-content:center;
+}
+
+.skill{
+    background:#2563eb;
+    color:white;
+    padding:10px 20px;
+    border-radius:30px;
+}
+
+.project{
+    margin-bottom:20px;
+}
+
+.contact{
+    text-align:center;
+}
+
+footer{
+    background:#0f172a;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:20px;
+    padding:12px 25px;
+    background:#2563eb;
+    color:white;
+    text-decoration:none;
+    border-radius:5px;
+}
+
+.btn:hover{
+    background:#1d4ed8;
+}
+
+#typing{
+    color:#38bdf8;
+    font-weight:bold;
+}
+
+@media(max-width:768px){
+    header h1{
+        font-size:2rem;
+    }
+
+    nav a{
+        display:block;
+        margin:10px 0;
+    }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Amit Kumar</h1>
+    <p>
+        <span id="typing"></span>
+    </p>
+
+    <a href="#contact" class="btn">
+        Contact Me
+    </a>
+</header>
+
+<nav>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<section id="about">
+    <h2 class="section-title">About Me</h2>
+    <div class="card">
+        <p>
+            I am a B.Tech Computer Science student and an aspiring Frontend Developer & Data Analyst.
+            I have skills in HTML, CSS, JavaScript, Excel, SQL, Power BI and Tableau.
+            I enjoy building responsive websites and analyzing data to find meaningful insights.
+        </p>
+    </div>
+</section>
+
+<section id="skills">
+    <h2 class="section-title">Skills</h2>
+
+    <div class="skills">
+
+        <div class="skill">HTML5</div>
+        <div class="skill">CSS3</div>
+        <div class="skill">JavaScript</div>
+
+        <div class="skill">Excel</div>
+        <div class="skill">SQL</div>
+        <div class="skill">Power BI</div>
+        <div class="skill">Tableau</div>
+
+        <div class="skill">Git</div>
+        <div class="skill">GitHub</div>
+
+    </div>
+</section>
+
+<section id="projects">
+
+    <h2 class="section-title">Projects</h2>
+
+    <div class="card project">
+        <h3>Student Management System</h3>
+        <p>
+            Developed using HTML, CSS and JavaScript.
+            Features include Add, Edit, Delete and Search Student Records.
+        </p>
+    </div>
+
+    <div class="card project">
+        <h3>Book Sales Data Analysis</h3>
+        <p>
+            Performed sales analysis using Excel, SQL and Power BI.
+            Created dashboards and business reports.
+        </p>
+    </div>
+
+    <div class="card project">
+        <h3>Personal Portfolio Website</h3>
+        <p>
+            Responsive portfolio website built using HTML, CSS and JavaScript.
+        </p>
+    </div>
+
+</section>
+
+<section id="education">
+
+    <h2 class="section-title">Education</h2>
+
+    <div class="card">
+        <h3>B.Tech (Computer Science Engineering)</h3>
+        <p>MDU Rohtak</p>
+        <p>Currently Pursuing</p>
+    </div>
+
+</section>
+
+<section id="contact">
+
+    <h2 class="section-title">Contact Me</h2>
+
+    <div class="card contact">
+
+        <p><strong>Mobile:</strong> 9306295147</p>
+        <br>
+
+        <p>
+            <strong>Email:</strong>
+            amitbaldhan@gmail.com
+        </p>
+
+        <br>
+
+        <p>
+            <strong>GitHub:</strong>
+            github.com/Amit1999-yadav
+        </p>
+
+    </div>
+
+</section>
+
+<footer>
+    <p>© 2026 Amit Kumar | Portfolio Website</p>
+</footer>
+
+<script>
+
+const roles = [
+"Frontend Developer",
+"Data Analyst",
+"Power BI Enthusiast",
+"JavaScript Developer"
+];
+
+let index = 0;
+let charIndex = 0;
+let currentRole = "";
+let isDeleting = false;
+
+function typeEffect(){
+
+    const typing = document.getElementById("typing");
+
+    if(!isDeleting){
+        currentRole = roles[index].substring(0,charIndex++);
+    }else{
+        currentRole = roles[index].substring(0,charIndex--);
+    }
+
+    typing.textContent = currentRole;
+
+    if(!isDeleting && charIndex === roles[index].length + 1){
+        isDeleting = true;
+        setTimeout(typeEffect,1000);
+        return;
+    }
+
+    if(isDeleting && charIndex === 0){
+
+        isDeleting = false;
+        index++;
+
+        if(index === roles.length){
+            index = 0;
+        }
+    }
+
+    setTimeout(typeEffect,isDeleting ? 50 : 100);
+
+}
+
+typeEffect();
+
+</script>
+
+</body>
+</html>
