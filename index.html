@@ -1,302 +1,925 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Amit Kumar Portfolio</title>
+<title>Amit Yadav | Data Analyst Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:Arial, sans-serif;
+:root {
+  --bg: #080b16;
+  --card: #101629;
+  --text: #f4f7ff;
+  --muted: #9aa7bd;
+  --cyan: #35e6ff;
+  --purple: #9b7bff;
+  --border: rgba(255,255,255,.1);
 }
 
-body{
-    background:#f5f5f5;
-    color:#333;
-    scroll-behavior:smooth;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
 }
 
-header{
-    background:#0f172a;
-    color:white;
-    text-align:center;
-    padding:60px 20px;
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
 }
 
-header h1{
-    font-size:3rem;
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(53,230,255,.10), transparent 30%),
+    radial-gradient(circle at 85% 35%, rgba(155,123,255,.12), transparent 30%);
+  z-index: -1;
+  pointer-events: none;
 }
 
-header p{
-    margin-top:10px;
-    font-size:1.2rem;
+a {
+  color: inherit;
+  text-decoration: none;
 }
 
-nav{
-    background:#1e293b;
-    text-align:center;
-    padding:15px;
-    position:sticky;
-    top:0;
+.container {
+  width: min(1120px, 90%);
+  margin: auto;
 }
 
-nav a{
-    color:white;
-    text-decoration:none;
-    margin:0 15px;
-    font-weight:bold;
+section {
+  padding: 100px 0;
 }
 
-section{
-    padding:60px 10%;
+.section-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(30px, 5vw, 44px);
+  margin-bottom: 14px;
 }
 
-.section-title{
-    text-align:center;
-    margin-bottom:30px;
-    color:#0f172a;
+.section-subtitle {
+  color: var(--muted);
+  margin-bottom: 42px;
+  line-height: 1.7;
 }
 
-.card{
-    background:white;
-    padding:20px;
-    border-radius:10px;
-    box-shadow:0px 5px 15px rgba(0,0,0,0.1);
-    margin-bottom:20px;
+.gradient {
+  background: linear-gradient(90deg, var(--cyan), var(--purple));
+  -webkit-background-clip: text;
+  color: transparent;
 }
 
-.skills{
-    display:flex;
-    flex-wrap:wrap;
-    gap:10px;
-    justify-content:center;
+/* NAVBAR */
+
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 100;
+  background: rgba(8,11,22,.85);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid var(--border);
 }
 
-.skill{
-    background:#2563eb;
-    color:white;
-    padding:10px 20px;
-    border-radius:30px;
+nav {
+  min-height: 75px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
-.project{
-    margin-bottom:20px;
+.logo {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 23px;
+  font-weight: 700;
 }
 
-.contact{
-    text-align:center;
+.logo span {
+  color: var(--cyan);
 }
 
-footer{
-    background:#0f172a;
-    color:white;
-    text-align:center;
-    padding:20px;
+.nav-links {
+  display: flex;
+  gap: 28px;
+  list-style: none;
 }
 
-.btn{
-    display:inline-block;
-    margin-top:20px;
-    padding:12px 25px;
-    background:#2563eb;
-    color:white;
-    text-decoration:none;
-    border-radius:5px;
+.nav-links a {
+  color: var(--muted);
+  font-size: 14px;
+  transition: .3s;
 }
 
-.btn:hover{
-    background:#1d4ed8;
+.nav-links a:hover {
+  color: var(--cyan);
 }
 
-#typing{
-    color:#38bdf8;
-    font-weight:bold;
+.menu-btn {
+  display: none;
+  background: none;
+  color: white;
+  border: 0;
+  font-size: 26px;
+  cursor: pointer;
 }
 
-@media(max-width:768px){
-    header h1{
-        font-size:2rem;
-    }
+/* BUTTONS */
 
-    nav a{
-        display:block;
-        margin:10px 0;
-    }
+.btn {
+  display: inline-block;
+  padding: 13px 23px;
+  border-radius: 9px;
+  background: linear-gradient(90deg, var(--cyan), var(--purple));
+  color: #07101b;
+  font-weight: 700;
+  font-size: 14px;
+  border: 0;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 30px rgba(53,230,255,.2);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--cyan);
+  border: 1px solid var(--cyan);
+  margin-left: 10px;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: 100px;
+}
+
+.hero-content {
+  max-width: 780px;
+}
+
+.tag {
+  display: inline-block;
+  padding: 9px 15px;
+  border: 1px solid rgba(53,230,255,.3);
+  border-radius: 30px;
+  color: var(--cyan);
+  background: rgba(53,230,255,.06);
+  font-size: 13px;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(42px, 7vw, 76px);
+  line-height: 1.08;
+  margin-bottom: 20px;
+}
+
+.hero h2 {
+  font-size: clamp(20px, 3vw, 29px);
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+.hero p {
+  max-width: 650px;
+  color: var(--muted);
+  line-height: 1.9;
+  margin-bottom: 30px;
+}
+
+.hero-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 38px;
+}
+
+.hero-bottom span {
+  padding: 10px 15px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* ABOUT */
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 25px;
+}
+
+.card {
+  background: linear-gradient(145deg, #121b31, #0c1222);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 28px;
+  transition: .3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(53,230,255,.5);
+}
+
+.card h3 {
+  font-size: 20px;
+  margin-bottom: 15px;
+}
+
+.card p {
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.info-item {
+  margin: 15px 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.info-item strong {
+  color: var(--text);
+}
+
+/* SKILLS */
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.skill-card {
+  background: var(--card);
+  padding: 24px;
+  border-radius: 15px;
+  border: 1px solid var(--border);
+  transition: .3s;
+}
+
+.skill-card:hover {
+  border-color: var(--cyan);
+  transform: translateY(-5px);
+}
+
+.skill-icon {
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+
+.skill-card h3 {
+  margin-bottom: 12px;
+  font-size: 18px;
+}
+
+.skill-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.skill-level {
+  display: inline-block;
+  margin-top: 15px;
+  font-size: 11px;
+  color: var(--cyan);
+  background: rgba(53,230,255,.08);
+  padding: 6px 10px;
+  border-radius: 20px;
+}
+
+/* PROJECTS */
+
+.filter-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.filter-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  padding: 9px 17px;
+  border-radius: 30px;
+  cursor: pointer;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  background: var(--cyan);
+  color: #07101b;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.project-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 25px;
+  border-radius: 16px;
+  transition: .3s;
+}
+
+.project-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--purple);
+}
+
+.project-number {
+  font-size: 13px;
+  color: var(--cyan);
+  margin-bottom: 18px;
+}
+
+.project-card h3 {
+  margin-bottom: 12px;
+}
+
+.project-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+  min-height: 75px;
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 18px;
+}
+
+.project-tags span {
+  font-size: 11px;
+  padding: 6px 9px;
+  background: rgba(155,123,255,.12);
+  color: #c2b3ff;
+  border-radius: 5px;
+}
+
+.project-status {
+  display: inline-block;
+  margin-top: 17px;
+  font-size: 11px;
+  color: #ffd47c;
+}
+
+/* EDUCATION */
+
+.education-card {
+  border-left: 3px solid var(--cyan);
+  margin-bottom: 18px;
+}
+
+.education-card h3 {
+  margin-bottom: 8px;
+}
+
+.education-card p {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+/* CONTACT */
+
+.contact-box {
+  text-align: center;
+  max-width: 750px;
+  margin: auto;
+  padding: 45px 25px;
+  background: linear-gradient(145deg, #121b31, #0c1222);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+}
+
+.contact-box p {
+  color: var(--muted);
+  line-height: 1.8;
+  margin: 15px 0 25px;
+}
+
+.contact-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.contact-links a {
+  border: 1px solid var(--border);
+  padding: 11px 17px;
+  border-radius: 8px;
+  color: var(--cyan);
+  font-size: 13px;
+}
+
+/* FOOTER */
+
+footer {
+  padding: 25px 0;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* ANIMATION */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: .7s;
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 850px) {
+  .skills-grid,
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width: 650px) {
+  section {
+    padding: 75px 0;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 75px;
+    left: 0;
+    width: 100%;
+    background: #101629;
+    flex-direction: column;
+    padding: 25px 5%;
+    gap: 20px;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .about-grid,
+  .skills-grid,
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .btn-outline {
+    margin-left: 0;
+  }
 }
 </style>
 </head>
+
 <body>
 
 <header>
-    <h1>Amit Kumar</h1>
-    <p>
-        <span id="typing"></span>
-    </p>
+  <nav class="container">
+    <a href="#home" class="logo">AMIT<span>.</span></a>
 
-    <a href="#contact" class="btn">
-        Contact Me
-    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
 </header>
 
-<nav>
-    <a href="#about">About</a>
-    <a href="#skills">Skills</a>
-    <a href="#projects">Projects</a>
-    <a href="#education">Education</a>
-    <a href="#contact">Contact</a>
-</nav>
+<main>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-content reveal">
+
+      <div class="tag">✦ DATA ANALYST FRESHER</div>
+
+      <h1>Hi, I'm <span class="gradient">Amit Yadav</span></h1>
+
+      <h2>Aspiring Data Analyst & Python Developer</h2>
+
+      <p>
+        I am passionate about data analysis, problem solving and technology.
+        I enjoy working with data, creating meaningful insights and building
+        practical projects using Excel, Power BI, SQL and Python.
+      </p>
+
+      <a href="#projects" class="btn">Explore My Projects</a>
+      <a href="#contact" class="btn btn-outline">Contact Me</a>
+
+      <div class="hero-bottom">
+        <span>📊 Data Analytics</span>
+        <span>🐍 Python</span>
+        <span>📈 Power BI</span>
+        <span>💻 SQL & Excel</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
 
 <section id="about">
-    <h2 class="section-title">About Me</h2>
-    <div class="card">
+  <div class="container">
+
+    <h2 class="section-title reveal">About <span class="gradient">Me</span></h2>
+    <p class="section-subtitle reveal">A little introduction about my journey.</p>
+
+    <div class="about-grid">
+
+      <div class="card reveal">
+        <h3>Who Am I?</h3>
         <p>
-            I am a B.Tech Computer Science student and an aspiring Frontend Developer & Data Analyst.
-            I have skills in HTML, CSS, JavaScript, Excel, SQL, Power BI and Tableau.
-            I enjoy building responsive websites and analyzing data to find meaningful insights.
+          I am Amit Yadav, a Computer Science graduate with an interest
+          in Data Analytics and Python Development. I am continuously
+          improving my technical skills and learning how to convert raw
+          data into useful information. My goal is to start my career
+          as a Data Analyst and grow through practical experience.
         </p>
+      </div>
+
+      <div class="card reveal">
+        <h3>Personal Information</h3>
+        <div class="info-item"><strong>Name:</strong> Amit Yadav</div>
+        <div class="info-item"><strong>Location:</strong> Rewari, Haryana</div>
+        <div class="info-item"><strong>Education:</strong> B.Tech CSE</div>
+        <div class="info-item"><strong>Career:</strong> Data Analyst Fresher</div>
+        <div class="info-item"><strong>Availability:</strong> Open to Opportunities</div>
+      </div>
+
     </div>
+  </div>
 </section>
+
+<!-- SKILLS -->
 
 <section id="skills">
-    <h2 class="section-title">Skills</h2>
+  <div class="container">
 
-    <div class="skills">
+    <h2 class="section-title reveal">My <span class="gradient">Skills</span></h2>
+    <p class="section-subtitle reveal">
+      Technologies and tools I use or am currently learning.
+    </p>
 
-        <div class="skill">HTML5</div>
-        <div class="skill">CSS3</div>
-        <div class="skill">JavaScript</div>
+    <div class="skills-grid">
 
-        <div class="skill">Excel</div>
-        <div class="skill">SQL</div>
-        <div class="skill">Power BI</div>
-        <div class="skill">Tableau</div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">📊</div>
+        <h3>Microsoft Excel</h3>
+        <p>Formulas, Functions, Pivot Tables, VLOOKUP, XLOOKUP, Charts and Data Cleaning.</p>
+        <span class="skill-level">Learning / Practicing</span>
+      </div>
 
-        <div class="skill">Git</div>
-        <div class="skill">GitHub</div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">📈</div>
+        <h3>Power BI</h3>
+        <p>Interactive Dashboards, Data Visualization, Power Query, DAX and Data Modeling.</p>
+        <span class="skill-level">Learning / Practicing</span>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-icon">🗄️</div>
+        <h3>SQL</h3>
+        <p>SELECT, WHERE, GROUP BY, ORDER BY, Joins, Subqueries and Aggregate Functions.</p>
+        <span class="skill-level">Learning / Practicing</span>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-icon">🐍</div>
+        <h3>Python</h3>
+        <p>Python Basics, Lists, Tuples, Loops, Functions and Problem Solving.</p>
+        <span class="skill-level">Learning / Practicing</span>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-icon">🔢</div>
+        <h3>Pandas & NumPy</h3>
+        <p>DataFrames, Data Manipulation, Array Operations and Data Analysis.</p>
+        <span class="skill-level">Learning / Practicing</span>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-icon">📉</div>
+        <h3>Matplotlib & Seaborn</h3>
+        <p>Data Visualization, Charts, Graphs and Exploratory Data Analysis.</p>
+        <span class="skill-level">Learning / Practicing</span>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-icon">🐙</div>
+        <h3>Git & GitHub</h3>
+        <p>Version Control, Repositories, Commits and Project Management.</p>
+        <span class="skill-level">Learning / Practicing</span>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-icon">📐</div>
+        <h3>Statistics</h3>
+        <p>Mean, Median, Mode, Probability, Correlation and Basic Statistical Analysis.</p>
+        <span class="skill-level">Learning / Practicing</span>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-icon">🧠</div>
+        <h3>Analytical Thinking</h3>
+        <p>Problem Solving, Logical Thinking, Data Interpretation and Decision Making.</p>
+        <span class="skill-level">Developing</span>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-icon">🌐</div>
+        <h3>HTML & CSS</h3>
+        <p>Website Structure, Styling and Responsive Web Design.</p>
+        <span class="skill-level">Learning / Practicing</span>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-icon">⚡</div>
+        <h3>JavaScript</h3>
+        <p>Programming Fundamentals, Functions, DOM and Basic Interactivity.</p>
+        <span class="skill-level">Learning / Practicing</span>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-icon">🖥️</div>
+        <h3>Python Tkinter</h3>
+        <p>Basic GUI Development and Desktop Application Projects.</p>
+        <span class="skill-level">Learning / Practicing</span>
+      </div>
 
     </div>
+  </div>
 </section>
+
+<!-- PROJECTS -->
 
 <section id="projects">
+  <div class="container">
 
-    <h2 class="section-title">Projects</h2>
+    <h2 class="section-title reveal">My <span class="gradient">Projects</span></h2>
+    <p class="section-subtitle reveal">
+      Practice projects and planned projects for my Data Analytics journey.
+    </p>
 
-    <div class="card project">
+    <div class="filter-buttons reveal">
+      <button class="filter-btn active" data-filter="all">All Projects</button>
+      <button class="filter-btn" data-filter="python">Python</button>
+      <button class="filter-btn" data-filter="analytics">Data Analytics</button>
+      <button class="filter-btn" data-filter="web">Web Development</button>
+    </div>
+
+    <div class="projects-grid">
+
+      <div class="project-card reveal" data-category="python">
+        <div class="project-number">PROJECT 01</div>
         <h3>Student Management System</h3>
-        <p>
-            Developed using HTML, CSS and JavaScript.
-            Features include Add, Edit, Delete and Search Student Records.
-        </p>
-    </div>
+        <p>A basic application to manage student details and records using Python.</p>
+        <div class="project-tags">
+          <span>Python</span><span>Tkinter</span>
+        </div>
+        <div class="project-status">Practice Project</div>
+      </div>
 
-    <div class="card project">
-        <h3>Book Sales Data Analysis</h3>
-        <p>
-            Performed sales analysis using Excel, SQL and Power BI.
-            Created dashboards and business reports.
-        </p>
-    </div>
+      <div class="project-card reveal" data-category="python">
+        <div class="project-number">PROJECT 02</div>
+        <h3>Banking Management System</h3>
+        <p>A basic banking application to manage accounts and simple transactions.</p>
+        <div class="project-tags">
+          <span>Python</span><span>Programming</span>
+        </div>
+        <div class="project-status">Practice Project</div>
+      </div>
 
-    <div class="card project">
+      <div class="project-card reveal" data-category="python">
+        <div class="project-number">PROJECT 03</div>
+        <h3>Interactive Login System</h3>
+        <p>A simple login interface with user input and authentication logic.</p>
+        <div class="project-tags">
+          <span>Python</span><span>Tkinter</span>
+        </div>
+        <div class="project-status">Practice Project</div>
+      </div>
+
+      <div class="project-card reveal" data-category="analytics">
+        <div class="project-number">PROJECT 04</div>
+        <h3>Sales Analysis Dashboard</h3>
+        <p>Analyze sales performance, revenue, products and monthly business trends.</p>
+        <div class="project-tags">
+          <span>Excel</span><span>Power BI</span>
+        </div>
+        <div class="project-status">Planned Project</div>
+      </div>
+
+      <div class="project-card reveal" data-category="analytics">
+        <div class="project-number">PROJECT 05</div>
+        <h3>HR Analytics Dashboard</h3>
+        <p>Explore employee data, attrition, department performance and workforce trends.</p>
+        <div class="project-tags">
+          <span>Power BI</span><span>SQL</span>
+        </div>
+        <div class="project-status">Planned Project</div>
+      </div>
+
+      <div class="project-card reveal" data-category="analytics">
+        <div class="project-number">PROJECT 06</div>
+        <h3>E-Commerce Sales Analysis</h3>
+        <p>Analyze customer orders, sales trends, product performance and revenue.</p>
+        <div class="project-tags">
+          <span>Python</span><span>Pandas</span><span>SQL</span>
+        </div>
+        <div class="project-status">Planned Project</div>
+      </div>
+
+      <div class="project-card reveal" data-category="analytics">
+        <div class="project-number">PROJECT 07</div>
+        <h3>Customer Churn Analysis</h3>
+        <p>Study customer behavior and identify patterns related to customer retention.</p>
+        <div class="project-tags">
+          <span>Python</span><span>Power BI</span>
+        </div>
+        <div class="project-status">Planned Project</div>
+      </div>
+
+      <div class="project-card reveal" data-category="analytics">
+        <div class="project-number">PROJECT 08</div>
+        <h3>Financial Data Analysis</h3>
+        <p>Explore financial records, expenses, trends and performance using data.</p>
+        <div class="project-tags">
+          <span>Excel</span><span>SQL</span>
+        </div>
+        <div class="project-status">Planned Project</div>
+      </div>
+
+      <div class="project-card reveal" data-category="web">
+        <div class="project-number">PROJECT 09</div>
         <h3>Personal Portfolio Website</h3>
-        <p>
-            Responsive portfolio website built using HTML, CSS and JavaScript.
-        </p>
-    </div>
+        <p>A responsive personal website to showcase skills, projects and contact details.</p>
+        <div class="project-tags">
+          <span>HTML</span><span>CSS</span><span>JavaScript</span>
+        </div>
+        <div class="project-status">Portfolio Project</div>
+      </div>
 
+    </div>
+  </div>
 </section>
+
+<!-- EDUCATION -->
 
 <section id="education">
+  <div class="container">
 
-    <h2 class="section-title">Education</h2>
+    <h2 class="section-title reveal">My <span class="gradient">Education</span></h2>
+    <p class="section-subtitle reveal">My academic background.</p>
 
-    <div class="card">
-        <h3>B.Tech (Computer Science Engineering)</h3>
-        <p>MDU Rohtak</p>
-        <p>Currently Pursuing</p>
+    <div class="card education-card reveal">
+      <h3>Bachelor of Technology – Computer Science</h3>
+      <p>Maharshi Dayanand University (M.D.U.), Rohtak</p>
+      <p>Update completion status and passing year accurately.</p>
     </div>
 
+    <div class="card education-card reveal">
+      <h3>12th – Haryana Board</h3>
+      <p>Board of School Education Haryana</p>
+    </div>
+
+    <div class="card education-card reveal">
+      <h3>10th – Haryana Board</h3>
+      <p>Board of School Education Haryana</p>
+    </div>
+
+  </div>
 </section>
+
+<!-- CONTACT -->
 
 <section id="contact">
+  <div class="container">
 
-    <h2 class="section-title">Contact Me</h2>
+    <div class="contact-box reveal">
+      <h2 class="section-title">Let's <span class="gradient">Connect</span></h2>
 
-    <div class="card contact">
+      <p>
+        I am looking for an opportunity to begin my career as a Data Analyst.
+        Feel free to connect with me for job opportunities and collaboration.
+      </p>
 
-        <p><strong>Mobile:</strong> 9306295147</p>
-        <br>
-
-        <p>
-            <strong>Email:</strong>
-            amitbaldhan@gmail.com
-        </p>
-
-        <br>
-
-        <p>
-            <strong>GitHub:</strong>
-            github.com/Amit1999-yadav
-        </p>
-
+      <div class="contact-links">
+        <!-- Replace these with your real contact details -->
+        <a href="mailto:amitbaldhan@gmail.com">✉ Email Me</a>
+        <a href="https://www.linkedin.com/in/amitbaldhan" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/amitbaldhan" target="_blank" rel="noopener">GitHub</a>
+      </div>
     </div>
 
+  </div>
 </section>
 
+</main>
+
 <footer>
-    <p>© 2026 Amit Kumar | Portfolio Website</p>
+  <div class="container">
+    © <span id="year"></span> Amit Yadav. All Rights Reserved.
+  </div>
 </footer>
 
 <script>
 
-const roles = [
-"Frontend Developer",
-"Data Analyst",
-"Power BI Enthusiast",
-"JavaScript Developer"
-];
+// Mobile menu
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
 
-let index = 0;
-let charIndex = 0;
-let currentRole = "";
-let isDeleting = false;
+menuBtn.addEventListener("click", () => {
+  navLinks.classList.toggle("open");
+  menuBtn.textContent = navLinks.classList.contains("open") ? "✕" : "☰";
+});
 
-function typeEffect(){
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    menuBtn.textContent = "☰";
+  });
+});
 
-    const typing = document.getElementById("typing");
+// Project filters
+const filterButtons = document.querySelectorAll(".filter-btn");
+const projectCards = document.querySelectorAll(".project-card");
 
-    if(!isDeleting){
-        currentRole = roles[index].substring(0,charIndex++);
-    }else{
-        currentRole = roles[index].substring(0,charIndex--);
+filterButtons.forEach(button => {
+  button.addEventListener("click", () => {
+
+    filterButtons.forEach(btn => btn.classList.remove("active"));
+    button.classList.add("active");
+
+    const filter = button.dataset.filter;
+
+    projectCards.forEach(card => {
+      if (filter === "all" || card.dataset.category === filter) {
+        card.style.display = "block";
+      } else {
+        card.style.display = "none";
+      }
+    });
+
+  });
+});
+
+// Scroll reveal animation
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("show");
     }
+  });
+}, { threshold: 0.12 });
 
-    typing.textContent = currentRole;
+document.querySelectorAll(".reveal").forEach(element => {
+  observer.observe(element);
+});
 
-    if(!isDeleting && charIndex === roles[index].length + 1){
-        isDeleting = true;
-        setTimeout(typeEffect,1000);
-        return;
-    }
-
-    if(isDeleting && charIndex === 0){
-
-        isDeleting = false;
-        index++;
-
-        if(index === roles.length){
-            index = 0;
-        }
-    }
-
-    setTimeout(typeEffect,isDeleting ? 50 : 100);
-
-}
-
-typeEffect();
+// Current year
+document.getElementById("year").textContent = new Date().getFullYear();
 
 </script>
 
